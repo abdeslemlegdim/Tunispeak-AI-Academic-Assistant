@@ -57,7 +57,7 @@
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/tunispeak.git
+git clone https://github.com/abdeslemlegdim/tunispeak.git
 cd tunispeak
 ```
 
@@ -357,7 +357,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Project Maintainer**: Your Name  
 **Email**: your.email@example.com  
 **LinkedIn**: [Your LinkedIn](https://linkedin.com/in/yourprofile)  
-**Project Link**: [https://github.com/yourusername/tunispeak](https://github.com/yourusername/tunispeak)
+**Project Link**: [https://github.com/abdeslemlegdim/tunispeak](https://github.com/abdeslemlegdim/tunispeak)
 
 ## 🗺️ Roadmap
 
