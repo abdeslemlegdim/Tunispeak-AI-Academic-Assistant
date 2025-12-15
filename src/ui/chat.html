@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuniSpeak - Chat</title>
+    <!-- Version: 2.0 avec panneau de questions suggérées -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --esprit-red: #E31E24;
+            --dark-bg: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --text-primary: #2D3748;
+            --text-secondary: #718096;
+            --border-color: #E2E8F0;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2D3748 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 16px 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--esprit-red);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .tier-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .tier-bronze { background: #CD7F32; color: white; }
+        .tier-silver { background: #C0C0C0; color: #2D3748; }
+        .tier-gold { background: #FFD700; color: #2D3748; }
+        .tier-platinum { background: linear-gradient(135deg, #E5E4E2 0%, #BCC6CC 100%); color: #2D3748; }
+        
+        .btn-logout {
+            padding: 8px 20px;
+            background: var(--esprit-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            background: #C41A1F;
+        }
+        
+        /* Chat Container */
+        .chat-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 20px;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px;
+            align-items: start;
+        }
+        
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 200px);
+        }
+        
+        @media (max-width: 1200px) {
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .suggested-questions {
+                order: -1;
+                max-height: 400px;
+            }
+        }
+        
+        .chat-messages {
+            flex: 1;
+            background: white;
+            border-radius: 16px 16px 0 0;
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 300px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .message.user .message-avatar {
+            background: var(--esprit-red);
+        }
+        
+        .message.assistant .message-avatar {
+            background: #4A5568;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+        
+        .message.user .message-content {
+            background: var(--esprit-red);
+            color: white;
+        }
+        
+        .message.assistant .message-content {
+            background: #F7FAFC;
+            color: var(--text-primary);
+        }
+        
+        .message-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        /* Input Area */
+        .chat-input-area {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .chat-input-form {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--esprit-red);
+        }
+        
+        .btn-send {
+            padding: 14px 32px;
+            background: var(--esprit-red);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-send:hover:not(:disabled) {
+            background: #C41A1F;
+            transform: translateY(-2px);
+        }
+        
+        .btn-send:disabled {
+            background: #CBD5E0;
+            cursor: not-allowed;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: #F7FAFC;
+            border-radius: 12px;
+            max-width: 70%;
+        }
+        
+        .typing-indicator.active {
+            display: block;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #A0AEC0;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-secondary);
+        }
+        
+        .welcome-message h2 {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        
+        /* Suggested Questions Panel */
+        .suggested-questions {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+        
+        .suggested-questions h3 {
+            color: var(--esprit-red);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        
+        .question-category {
+            margin-bottom: 24px;
+        }
+        
+        .category-title {
+            font-weight: 700;
+            color: #2D3748;
+            margin-bottom: 12px;
+            font-size: 1em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+        
+        .question-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            background: #F7FAFC;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        .question-btn:hover {
+            background: #EDF2F7;
+            border-color: var(--esprit-red);
+            transform: translateX(5px);
+        }
+        
+        .question-btn:active {
+            transform: translateX(5px) scale(0.98);
+        }
+        
+        .lang-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        
+        .lang-badge.fr {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .lang-badge.en {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+        
+        .lang-badge.tn {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+        
+        .lang-badge.ar {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">TuniSpeak</div>
+        <div class="user-info">
+            <span id="userName">Utilisateur</span>
+            <span id="tierBadge" class="tier-badge tier-bronze">Bronze</span>
+            <button class="btn-logout" onclick="window.location.href='/choose-plan'" style="margin-right: 8px; padding: 8px 16px; background: #4A5568;">Changer de plan</button>
+            <button class="btn-logout" onclick="logout()">Déconnexion</button>
+        </div>
+    </div>
+    
+    <div class="chat-container">
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h2>Bienvenue sur TuniSpeak!</h2>
+                    <p>Posez vos questions en français, arabe ou anglais.<br>
+                    Je suis là pour vous aider avec toutes vos questions concernant ESPRIT.</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <form class="chat-input-form" id="chatForm">
+                    <input 
+                        type="text" 
+                        class="chat-input" 
+                        id="messageInput" 
+                        placeholder="Posez votre question..."
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn-send" id="sendBtn">Envoyer</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Suggested Questions Panel -->
+        <div class="suggested-questions">
+            <h3>💡 Questions Fréquentes</h3>
+            
+            <div class="question-category">
+                <div class="category-title">📚 Absences & Retards</div>
+                <button class="question-btn" data-question="Combien d'absences sont autorisées?">
+                    <span class="lang-badge fr">FR</span>Combien d'absences sont autorisées?
+                </button>
+                <button class="question-btn" data-question="How many absences are allowed?">
+                    <span class="lang-badge en">EN</span>How many absences are allowed?
+                </button>
+                <button class="question-btn" data-question="andi 3 absence, c'est grave?">
+                    <span class="lang-badge tn">TN</span>andi 3 absence, c'est grave?
+                </button>
+                <button class="question-btn" data-question="kifeh nti7 eliminer?">
+                    <span class="lang-badge tn">TN</span>kifeh nti7 eliminer?
+                </button>
+            </div>
+            
+            <div class="question-category">
+                <div class="category-title">📄 Attestations & Documents</div>
+                <button class="question-btn" data-question="Comment obtenir une attestation d'inscription?">
+                    <span class="lang-badge fr">FR</span>Comment obtenir une attestation d'inscription?
+                </button>
+                <button class="question-btn" data-question="How to get an enrollment certificate?">
+                    <span class="lang-badge en">EN</span>How to get an enrollment certificate?
+                </button>
+                <button class="question-btn" data-question="kifeh njieb attestation d'inscription?">
+                    <span class="lang-badge tn">TN</span>kifeh njieb attestation d'inscription?
+                </button>
+            </div>
+            
+            <div class="question-category">
+                <div class="category-title">🎓 Stages & Conventions</div>
+                <button class="question-btn" data-question="Comment obtenir une convention de stage?">
+                    <span class="lang-badge fr">FR</span>Comment obtenir une convention de stage?
+                </button>
+                <button class="question-btn" data-question="How to get an internship agreement?">
+                    <span class="lang-badge en">EN</span>How to get an internship agreement?
+                </button>
+                <button class="question-btn" data-question="kifeh njieb convention mte3 stage?">
+                    <span class="lang-badge tn">TN</span>kifeh njieb convention mte3 stage?
+                </button>
+            </div>
+            
+            <div class="question-category">
+                <div class="category-title">📖 Bibliothèque</div>
+                <button class="question-btn" data-question="Quels sont les horaires de la bibliothèque?">
+                    <span class="lang-badge fr">FR</span>Quels sont les horaires de la bibliothèque?
+                </button>
+                <button class="question-btn" data-question="What are the library hours?">
+                    <span class="lang-badge en">EN</span>What are the library hours?
+                </button>
+                <button class="question-btn" data-question="chhal livre najmou na5dhou mel maktba?">
+                    <span class="lang-badge tn">TN</span>chhal livre najmou na5dhou mel maktba?
+                </button>
+            </div>
+            
+            <div class="question-category">
+                <div class="category-title">📝 Examens & Notes</div>
+                <button class="question-btn" data-question="Quelle est la note minimale pour valider un module?">
+                    <span class="lang-badge fr">FR</span>Quelle est la note minimale pour valider?
+                </button>
+                <button class="question-btn" data-question="What is the minimum passing grade?">
+                    <span class="lang-badge en">EN</span>What is the minimum passing grade?
+                </button>
+                <button class="question-btn" data-question="j'ai eu 8/20, est-ce que je valide?">
+                    <span class="lang-badge fr">FR</span>j'ai eu 8/20, est-ce que je valide?
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        const token = localStorage.getItem('token');
+        const username = localStorage.getItem('username');
+        const tier = localStorage.getItem('tier') || 'bronze';
+        
+        // Get tier from URL if provided
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlTier = urlParams.get('tier');
+        if (urlTier) {
+            localStorage.setItem('tier', urlTier);
+        }
+        const selectedTier = urlTier || tier;
+        
+        if (!token || !username) {
+            window.location.href = '/login';
+        }
+        
+        // Set user info
+        document.getElementById('userName').textContent = username;
+        document.getElementById('tierBadge').textContent = selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1);
+        document.getElementById('tierBadge').className = 'tier-badge tier-' + selectedTier;
+        
+        const chatMessages = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const questionButtons = document.querySelectorAll('.question-btn');
+        
+        // Handle suggested question clicks
+        questionButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const question = btn.dataset.question;
+                messageInput.value = question;
+                // Auto-submit
+                chatForm.dispatchEvent(new Event('submit'));
+            });
+        });
+        
+        // Update welcome message based on tier
+        const welcomeMessage = chatMessages.querySelector('.welcome-message');
+        if (welcomeMessage) {
+            const tierNames = {
+                'bronze': 'Bronze (TF-IDF + QA Extractif)',
+                'silver': 'Silver (GPT-3.5 + Re-ranking)',
+                'gold': 'Gold (GPT-4 + Fine-tuning)',
+                'platinum': 'Platinum (GPT-4o + RAG Avancé)'
+            };
+            welcomeMessage.innerHTML = `
+                <h2>Bienvenue sur TuniSpeak ${tierNames[selectedTier]}!</h2>
+                <p>Posez vos questions en français, arabe ou anglais.<br>
+                Vous utilisez actuellement le plan <strong>${selectedTier.toUpperCase()}</strong>.</p>
+            `;
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            localStorage.removeItem('tier');
+            window.location.href = '/';
+        }
+        
+        // Add message to chat
+        function addMessage(content, role = 'user') {
+            const welcomeMsg = chatMessages.querySelector('.welcome-message');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'user' ? username.charAt(0).toUpperCase() : 'AI';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Show typing indicator
+        function showTyping(show) {
+            let typingDiv = chatMessages.querySelector('.typing-indicator');
+            
+            if (show) {
+                if (!typingDiv) {
+                    typingDiv = document.createElement('div');
+                    typingDiv.className = 'message assistant';
+                    typingDiv.innerHTML = `
+                        <div class="message-avatar">AI</div>
+                        <div class="typing-indicator active">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.appendChild(typingDiv);
+                }
+            } else {
+                if (typingDiv) {
+                    typingDiv.remove();
+                }
+            }
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Handle form submission
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            messageInput.value = '';
+            
+            // Disable input
+            sendBtn.disabled = true;
+            messageInput.disabled = true;
+            showTyping(true);
+            
+            try {
+                // Get current tier from URL or localStorage
+                const urlParams = new URLSearchParams(window.location.search);
+                const userTier = urlParams.get('tier') || localStorage.getItem('tier') || 'bronze';
+                
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        question: message,
+                        top_k: 3,
+                        tier: userTier
+                    })
+                });
+                
+                const data = await response.json();
+                
+                showTyping(false);
+                
+                if (response.ok) {
+                    addMessage(data.answer, 'assistant');
+                } else {
+                    addMessage(`Erreur: ${data.detail || 'Une erreur est survenue'}`, 'assistant');
+                }
+            } catch (error) {
+                showTyping(false);
+                addMessage('Erreur de connexion au serveur. Veuillez réessayer.', 'assistant');
+                console.error('Error:', error);
+            } finally {
+                sendBtn.disabled = false;
+                messageInput.disabled = false;
+                messageInput.focus();
+            }
+        });
+        
+        // Focus input on load
+        messageInput.focus();
+    </script>
+</body>
+</html>

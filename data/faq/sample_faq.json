@@ -1,0 +1,20 @@
+[
+  {
+    "question": "Comment puis-je m'inscrire à un cours?",
+    "answer": "Pour vous inscrire à un cours, vous devez vous connecter au portail étudiant, sélectionner l'onglet inscription, et choisir les cours disponibles pour votre programme.",
+    "language": "fr",
+    "topic": "inscription"
+  },
+  {
+    "question": "Quels documents sont nécessaires pour l'inscription?",
+    "answer": "Les documents nécessaires incluent: carte d'identité, certificat de baccalauréat, photos d'identité, et certificat de résidence.",
+    "language": "fr",
+    "topic": "inscription"
+  },
+  {
+    "question": "كيف يمكنني التسجيل في دورة؟",
+    "answer": "للتسجيل في دورة، يجب عليك تسجيل الدخول إلى بوابة الطالب، واختيار علامة التبويب التسجيل، واختيار الدورات المتاحة لبرنامجك.",
+    "language": "ar",
+    "topic": "inscription"
+  }
+]

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement Réussi - TuniSpeak</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D3748 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 60px 48px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        
+        h1 {
+            color: #E31E24;
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        
+        .message {
+            color: #4A5568;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        
+        .details {
+            background: #F7FAFC;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-label {
+            color: #718096;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            color: #2D3748;
+            font-weight: 700;
+        }
+        
+        .btn-continue {
+            background: linear-gradient(135deg, #E31E24 0%, #C41A1F 100%);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-continue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(227, 30, 36, 0.4);
+        }
+        
+        .loading {
+            color: #718096;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h1>Paiement Réussi!</h1>
+        <p class="message">
+            Félicitations! Votre abonnement a été activé avec succès.<br>
+            Vous pouvez maintenant profiter de toutes les fonctionnalités de votre plan.
+        </p>
+        
+        <div class="details">
+            <div class="detail-row">
+                <span class="detail-label">Plan:</span>
+                <span class="detail-value" id="planName">Chargement...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Statut:</span>
+                <span class="detail-value" style="color: #48BB78;">Actif</span>
+            </div>
+        </div>
+        
+        <button class="btn-continue" onclick="goToChat()">
+            Commencer à utiliser TuniSpeak
+        </button>
+        
+        <p class="loading" id="loadingMsg">Redirection automatique dans <span id="countdown">5</span> secondes...</p>
+    </div>
+
+    <script>
+        // Get session ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        const tier = localStorage.getItem('tier') || 'bronze';
+        
+        // Display plan name
+        const planNames = {
+            'bronze': 'Bronze',
+            'silver': 'Silver',
+            'gold': 'Gold',
+            'platinum': 'Platinum'
+        };
+        document.getElementById('planName').textContent = planNames[tier] || 'Bronze';
+        
+        // Countdown and auto-redirect
+        let countdown = 5;
+        const countdownElement = document.getElementById('countdown');
+        
+        const interval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(interval);
+                goToChat();
+            }
+        }, 1000);
+        
+        function goToChat() {
+            window.location.href = `/chat?tier=${tier}`;
+        }
+    </script>
+</body>
+</html>

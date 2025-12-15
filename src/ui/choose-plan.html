@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choisir votre abonnement - TuniSpeak</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --esprit-red: #E31E24;
+            --dark-bg: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --text-primary: #2D3748;
+            --text-secondary: #718096;
+            --border-color: #E2E8F0;
+            --bronze: #CD7F32;
+            --silver: #C0C0C0;
+            --gold: #FFD700;
+            --platinum: #E5E4E2;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2D3748 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+            color: var(--esprit-red);
+        }
+        
+        .header p {
+            font-size: 20px;
+            color: #CBD5E0;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 16px 24px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 32px;
+            color: white;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 32px;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .plan-card.recommended {
+            border-color: var(--esprit-red);
+        }
+        
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+        }
+        
+        .badge-bronze { background: var(--bronze); }
+        .badge-silver { background: var(--silver); color: #2D3748; }
+        .badge-gold { background: var(--gold); color: #2D3748; }
+        .badge-platinum { background: linear-gradient(135deg, #E5E4E2 0%, #BCC6CC 100%); color: #2D3748; }
+        
+        .recommended-badge {
+            background: var(--esprit-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            position: absolute;
+            top: -8px;
+            left: 24px;
+        }
+        
+        .plan-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .icon-bronze { background: linear-gradient(135deg, #CD7F32 0%, #A86424 100%); }
+        .icon-silver { background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%); }
+        .icon-gold { background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); }
+        .icon-platinum { background: linear-gradient(135deg, #E5E4E2 0%, #BCC6CC 100%); }
+        
+        .plan-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .plan-description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .plan-price {
+            margin-bottom: 24px;
+        }
+        
+        .price-amount {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        
+        .price-period {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        
+        .plan-features li {
+            padding: 12px 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            background: #48BB78;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .plan-tech {
+            background: #F7FAFC;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .tech-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .tech-content {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .btn-select {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-bronze {
+            background: linear-gradient(135deg, #CD7F32 0%, #A86424 100%);
+            color: white;
+        }
+        
+        .btn-silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+            color: white;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #2D3748;
+        }
+        
+        .btn-platinum {
+            background: linear-gradient(135deg, #E5E4E2 0%, #BCC6CC 100%);
+            color: #2D3748;
+        }
+        
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-current {
+            background: var(--esprit-red) !important;
+            color: white !important;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+        }
+        
+        .btn-logout {
+            padding: 12px 32px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            background: white;
+            color: var(--dark-bg);
+        }
+        
+        @media (max-width: 768px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="user-info">
+                👤 <span id="userName">Utilisateur</span> - <span id="currentTier">Bronze</span>
+            </div>
+            <h1>Choisissez votre niveau d'intelligence</h1>
+            <p>Sélectionnez le plan qui correspond à vos besoins académiques</p>
+        </div>
+        
+        <div class="plans-grid">
+            <!-- Bronze Plan -->
+            <div class="plan-card" onclick="selectPlan('bronze')">
+                <span class="plan-badge badge-bronze">Bronze</span>
+                <div class="plan-icon icon-bronze">🥉</div>
+                <h3 class="plan-name">Étudiant</h3>
+                <p class="plan-description">Parfait pour débuter avec l'IA et obtenir des réponses rapides</p>
+                
+                <div class="plan-price">
+                    <span class="price-amount">$9.99</span>
+                    <span class="price-period">/mois</span>
+                </div>
+                
+                <div class="plan-tech">
+                    <div class="tech-title">Technologie</div>
+                    <div class="tech-content">TF-IDF + QA Extractif</div>
+                </div>
+                
+                <ul class="plan-features">
+                    <li><span class="feature-icon">✓</span> Recherche par mots-clés</li>
+                    <li><span class="feature-icon">✓</span> Réponses extraites des documents</li>
+                    <li><span class="feature-icon">✓</span> 100 questions/mois</li>
+                    <li><span class="feature-icon">✓</span> Support email</li>
+                </ul>
+                
+                <button class="btn-select btn-bronze" id="btn-bronze">Sélectionner Bronze</button>
+            </div>
+            
+            <!-- Silver Plan -->
+            <div class="plan-card recommended" onclick="selectPlan('silver')">
+                <span class="recommended-badge">RECOMMANDÉ</span>
+                <span class="plan-badge badge-silver">Silver</span>
+                <div class="plan-icon icon-silver">🥈</div>
+                <h3 class="plan-name">Avancé</h3>
+                <p class="plan-description">IA puissante avec GPT-3.5 pour des réponses intelligentes</p>
+                
+                <div class="plan-price">
+                    <span class="price-amount">$29.99</span>
+                    <span class="price-period">/mois</span>
+                </div>
+                
+                <div class="plan-tech">
+                    <div class="tech-title">Technologie</div>
+                    <div class="tech-content">Dense Retrieval + GPT-3.5</div>
+                </div>
+                
+                <ul class="plan-features">
+                    <li><span class="feature-icon">✓</span> Recherche sémantique avancée</li>
+                    <li><span class="feature-icon">✓</span> Re-ranking intelligent</li>
+                    <li><span class="feature-icon">✓</span> GPT-3.5 Turbo</li>
+                    <li><span class="feature-icon">✓</span> 500 questions/mois</li>
+                    <li><span class="feature-icon">✓</span> Garde-fous de sécurité</li>
+                </ul>
+                
+                <button class="btn-select btn-silver" id="btn-silver">Sélectionner Silver</button>
+            </div>
+            
+            <!-- Gold Plan -->
+            <div class="plan-card" onclick="selectPlan('gold')">
+                <span class="plan-badge badge-gold">Gold</span>
+                <div class="plan-icon icon-gold">🥇</div>
+                <h3 class="plan-name">Expert</h3>
+                <p class="plan-description">GPT-4 avec fine-tuning pour une expertise multilingue</p>
+                
+                <div class="plan-price">
+                    <span class="price-amount">$79.99</span>
+                    <span class="price-period">/mois</span>
+                </div>
+                
+                <div class="plan-tech">
+                    <div class="tech-title">Technologie</div>
+                    <div class="tech-content">Fine-tuning + GPT-4</div>
+                </div>
+                
+                <ul class="plan-features">
+                    <li><span class="feature-icon">✓</span> Modèle adapté au domaine</li>
+                    <li><span class="feature-icon">✓</span> GPT-4 Turbo</li>
+                    <li><span class="feature-icon">✓</span> Support multilingue optimisé</li>
+                    <li><span class="feature-icon">✓</span> 2000 questions/mois</li>
+                    <li><span class="feature-icon">✓</span> Analytics avancées</li>
+                </ul>
+                
+                <button class="btn-select btn-gold" id="btn-gold">Sélectionner Gold</button>
+            </div>
+            
+            <!-- Platinum Plan -->
+            <div class="plan-card" onclick="selectPlan('platinum')">
+                <span class="plan-badge badge-platinum">Platinum</span>
+                <div class="plan-icon icon-platinum">💎</div>
+                <h3 class="plan-name">Élite</h3>
+                <p class="plan-description">Le summum de l'IA avec GPT-4o et calibration avancée</p>
+                
+                <div class="plan-price">
+                    <span class="price-amount">$199.99</span>
+                    <span class="price-period">/mois</span>
+                </div>
+                
+                <div class="plan-tech">
+                    <div class="tech-title">Technologie</div>
+                    <div class="tech-content">RAG + Distillation + GPT-4o</div>
+                </div>
+                
+                <ul class="plan-features">
+                    <li><span class="feature-icon">✓</span> Knowledge distillation</li>
+                    <li><span class="feature-icon">✓</span> GPT-4o (dernière version)</li>
+                    <li><span class="feature-icon">✓</span> Calibration d'incertitude</li>
+                    <li><span class="feature-icon">✓</span> Abstention intelligente</li>
+                    <li><span class="feature-icon">✓</span> Questions illimitées</li>
+                    <li><span class="feature-icon">✓</span> Support dédié + SLA</li>
+                </ul>
+                
+                <button class="btn-select btn-platinum" id="btn-platinum">Sélectionner Platinum</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <button class="btn-logout" onclick="logout()">Déconnexion</button>
+        </div>
+    </div>
+
+    <script>
+        // Get user info from localStorage
+        const username = localStorage.getItem('username') || 'Utilisateur';
+        const userEmail = localStorage.getItem('email') || '';
+        const token = localStorage.getItem('token');
+        const currentTier = localStorage.getItem('tier') || 'bronze';
+        
+        document.getElementById('userName').textContent = username;
+        document.getElementById('currentTier').textContent = currentTier.charAt(0).toUpperCase() + currentTier.slice(1);
+        
+        // Check if ESPRIT/ESPRIM student
+        const isEspritStudent = userEmail.endsWith('@esprit.tn') || userEmail.endsWith('@esprim.tn');
+        
+        if (isEspritStudent) {
+            // Show free access message
+            const header = document.querySelector('.header');
+            const freeNotice = document.createElement('div');
+            freeNotice.className = 'user-info';
+            freeNotice.style.background = '#48BB78';
+            freeNotice.innerHTML = '🎓 <strong>Étudiant ESPRIT/ESPRIM</strong>: Accès GRATUIT à tous les plans!';
+            header.appendChild(freeNotice);
+        }
+        
+        // Mark current tier
+        const currentBtn = document.getElementById('btn-' + currentTier);
+        if (currentBtn) {
+            currentBtn.textContent = 'Plan actuel ✓';
+            currentBtn.classList.add('btn-current');
+        }
+        
+        async function selectPlan(tier) {
+            if (!token) {
+                alert('Veuillez vous connecter');
+                window.location.href = '/login';
+                return;
+            }
+            
+            // Save selected tier
+            localStorage.setItem('tier', tier);
+            
+            // Show loading
+            const btn = document.getElementById('btn-' + tier);
+            const originalText = btn.textContent;
+            btn.textContent = 'Chargement...';
+            btn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/create-checkout-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        tier: tier,
+                        billing_period: 'monthly'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.free_access) {
+                    // ESPRIT student - free access granted
+                    alert('✅ ' + data.message);
+                    window.location.href = data.redirect_url;
+                } else if (data.checkout_url) {
+                    // Redirect to Stripe checkout
+                    window.location.href = data.checkout_url;
+                } else {
+                    throw new Error('Erreur lors de la création de la session de paiement');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Erreur: ' + error.message);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            localStorage.removeItem('tier');
+            localStorage.removeItem('email');
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>

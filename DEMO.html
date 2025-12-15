@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuniSpeak - Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .pricing-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 30px 0;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .pricing-card {
+            border: 2px solid #667eea;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .price {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .tech-stack {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 30px 0;
+        }
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .tech-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .status {
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .warning {
+            background: #ff9800;
+        }
+        ul {
+            list-style-position: inside;
+            margin-top: 10px;
+        }
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 TuniSpeak</h1>
+            <p class="tagline">AI-Powered Academic Assistant for ESPRIT University</p>
+            <div class="status">Installed & Ready</div>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>🌍 Multilingual Support</h3>
+                <p>Understands and responds in:</p>
+                <ul>
+                    <li>French (Academic)</li>
+                    <li>Arabic (Modern Standard)</li>
+                    <li>Tunisian Darija</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>📚 Document Processing</h3>
+                <p>Intelligent processing of:</p>
+                <ul>
+                    <li>PDF Documents</li>
+                    <li>Word Files (.docx)</li>
+                    <li>Text Files (.txt)</li>
+                    <li>OCR Support</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔍 Smart Retrieval</h3>
+                <p>Advanced search using:</p>
+                <ul>
+                    <li>Semantic Search (FAISS)</li>
+                    <li>Keyword Search (BM25)</li>
+                    <li>Hybrid Ranking</li>
+                    <li>Source Attribution</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>🛡️ Enterprise Features</h3>
+                <p>Production-ready:</p>
+                <ul>
+                    <li>JWT Authentication</li>
+                    <li>Stripe Payments</li>
+                    <li>Usage Tracking</li>
+                    <li>Rate Limiting</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 15px;">💎 4-Tier Subscription Model</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>🥉 Bronze</h3>
+                    <div class="price">$9.99</div>
+                    <p>per month</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>TF-IDF Search</strong></p>
+                    <p>1,000 queries/month</p>
+                    <p>Email Support</p>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>🥈 Silver</h3>
+                    <div class="price">$29.99</div>
+                    <p>per month</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>GPT-3.5 Turbo</strong></p>
+                    <p>5,000 queries/month</p>
+                    <p>Priority Support</p>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>🥇 Gold</h3>
+                    <div class="price">$79.99</div>
+                    <p>per month</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>GPT-4</strong></p>
+                    <p>20,000 queries/month</p>
+                    <p>24/7 Support</p>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>💎 Platinum</h3>
+                    <div class="price">$199.99</div>
+                    <p>per month</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>GPT-4o + RAG</strong></p>
+                    <p>Unlimited queries</p>
+                    <p>Dedicated Support</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-stack">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 15px;">🔧 Technology Stack</h2>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <strong>Backend:</strong> FastAPI + Python 3.12
+                </div>
+                <div class="tech-item">
+                    <strong>ML/NLP:</strong> Transformers, Sentence-Transformers
+                </div>
+                <div class="tech-item">
+                    <strong>Vector DB:</strong> FAISS
+                </div>
+                <div class="tech-item">
+                    <strong>LLM:</strong> OpenAI GPT Models
+                </div>
+                <div class="tech-item">
+                    <strong>Database:</strong> SQLite + SQLAlchemy
+                </div>
+                <div class="tech-item">
+                    <strong>Auth:</strong> JWT (python-jose)
+                </div>
+                <div class="tech-item">
+                    <strong>Payments:</strong> Stripe API
+                </div>
+                <div class="tech-item">
+                    <strong>Docs:</strong> pdfplumber, python-docx, pytesseract
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 15px;">🚀 Quick Start</h2>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace;">
+                <p><strong>1. Install dependencies:</strong></p>
+                <code style="color: #667eea;">.\install.bat</code>
+                
+                <p style="margin-top: 15px;"><strong>2. Index documents:</strong></p>
+                <code style="color: #667eea;">.\index_docs.bat</code>
+                
+                <p style="margin-top: 15px;"><strong>3. Start server:</strong></p>
+                <code style="color: #667eea;">.\start_server.bat</code>
+                
+                <p style="margin-top: 15px;"><strong>4. Open browser:</strong></p>
+                <code style="color: #667eea;">http://localhost:8000</code>
+            </div>
+            
+            <div class="status warning" style="margin-top: 20px; display: block; text-align: center;">
+                ⚠️ Note: Full installation requires all dependencies from requirements.txt<br>
+                Some packages (like fasttext) may need C++ compiler on Windows
+            </div>
+        </section>
+    </div>
+</body>
+</html>
